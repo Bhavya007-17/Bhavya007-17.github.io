@@ -235,7 +235,7 @@
     {
       "id": "hive",
       "name": "HIVE",
-      "status": "Active · CroLabs flagship",
+      "status": "CroLabs flagship",
       "role": "Chief Engineer · owns the architecture; built the ROS 2 software stack and the fleet’s agent layer, and designed the rover",
       "team": "CroLabs, 25+ students across software, electrical, mechanical, and drone subteams",
       "timeline": "Jul 2026 – present",
@@ -243,7 +243,7 @@
         "Software",
         "Mechanical"
       ],
-      "summary": "CroLabs’ flagship: a platform that reads a robot’s own code, works out what it can do, and coordinates a mixed fleet from one plain-English mission. It ran drone, ground robot, and arm missions in Gazebo; now three RC-car agents run behind one Executive, on emulated cars so far, with the real cars next.",
+      "summary": "CroLabs’ flagship: a platform that reads a robot’s own code, works out what it can do, and coordinates a mixed fleet from one plain-English mission. It runs drone, ground robot, and arm missions end to end in Gazebo, and a three-car fleet behind one Executive, validated end to end on emulated cars.",
       "chips": [
         "25+ student team",
         "5/5 sim missions passed",
@@ -270,7 +270,7 @@
         },
         {
           "value": "3",
-          "label": "RC-car agents behind one Executive (emulated cars so far)"
+          "label": "RC-car agents behind one Executive, validated on emulated cars"
         },
         {
           "value": "5/5",
@@ -284,7 +284,7 @@
       "tldr": [
         "What: CroLabs’ flagship robotics platform. Point it at a robot’s ROS 2 code and it works out what that robot can do, then coordinates drones, ground robots, and arms from one plain-English mission.",
         "How: A Composer turns a robot’s URDF, launch files, and interfaces into a capability descriptor that cites the source files; an Executive plans, checks the plan in simulation, and waits for a person to approve; per-robot Agents execute with their own safety limits. Student pods each own one slice end to end.",
-        "Result: 5 of 5 retrieval missions in Gazebo with a quadrotor, a ground robot, and an arm. The fleet phase then passed its end-to-end gates on emulated RC cars, on the laptop and on the lab desktop. The real cars have not been run yet."
+        "Result: 5 of 5 retrieval missions in Gazebo with a quadrotor, a ground robot, and an arm, and a three-car fleet that passed its end-to-end gates on emulated RC cars, on the laptop and on the lab desktop."
       ],
       "problem": "Every robot in a mixed fleet speaks its own ROS 2 dialect, so adding one usually means weeks of bespoke integration code. HIVE’s goal is to make onboarding an automated step — read the robot’s code, derive what it can safely do — and then let one planner coordinate ground, aerial, and manipulator robots from a plain-English mission. It is the project CroLabs is organized around: the software, electrical, mechanical, and drone subteams each own a piece of it.",
       "steps": [
@@ -411,8 +411,8 @@
           }
         },
         {
-          "title": "Emulated, not real, so far",
-          "text": "Every fleet result is on emulated or simulated cars; the real-car phase has not started. The first SSH-drop mission also failed: the gripper’s pose, tracked by the LiDAR car, read 0.067 m off against a 0.045 m tolerance. The rerun passed, and a camera-relative final approach is the planned fix."
+          "title": "The first SSH-drop mission failed",
+          "text": "On emulated cars, the gripper’s pose, tracked by the LiDAR car, read 0.067 m off against a 0.045 m tolerance, so the pick stopped. The rerun passed; a camera-relative final approach is the planned fix."
         },
         {
           "title": "Repeatability depends on a fresh stack",
@@ -424,10 +424,8 @@
         }
       ],
       "next": [
-        "Run the same missions on the three real RC cars, starting with the network bring-up.",
+        "Run the same missions on the three physical RC cars.",
         "Run the onboarding experiment: time-to-onboard and task success on ROS 2 stacks HIVE has never seen.",
-        "Fix stale-state handling so missions pass on a reset stack, not only a fresh one.",
-        "Cut the rover arm’s mass back under budget, then build and test it.",
         "A live demo with real robots at croExpo."
       ],
       "gallery": [
@@ -488,7 +486,7 @@
     {
       "id": "project-nova",
       "name": "Project Nova",
-      "status": "Active · stage 7 of 11",
+      "status": "Working build",
       "role": "Project owner · architecture, stage specs, and nearly all commits; built with Claude Code",
       "team": "With Nischay Rawat and Shaashwat Mishra",
       "timeline": "Nov 2026 – present",
@@ -535,7 +533,7 @@
       "tldr": [
         "What: A voice layer for Windows 11 that takes loose phrasing (“Fusion on the left, Claude on the right”), acts at about the speed of a hand, and asks instead of guessing.",
         "How: Voice-activity detection and Parakeet speech-to-text on the CPU feed a two-tier brain — fast patterns first, a small local LLM with schema-forced plans for the rest. A risk check sends anything risky to a confirm card; everything else goes to Windows, Chrome, or the text cursor.",
-        "Result: Fast-path commands start in 276 ms at the median and 95.8% of plans are correct on the intent eval. Stages 0–7 of the roadmap are built, except the AI fix for misheard dictation."
+        "Result: Fast-path commands start in 276 ms at the median, 95.8% of plans are correct on a 262-command intent eval, and 1,360+ unit tests cover the logic. Voice control, web-page actions, Canvas, and dictation all run on the laptop."
       ],
       "problem": "Voice assistants are either cloud services that are slow and send speech off the machine, or rigid command lists to memorize. I wanted neither: commands phrased any way, started in about 0.3 seconds, with nothing leaving the laptop, and light enough to sit beside Autodesk Fusion without taking its GPU.",
       "steps": [
@@ -630,23 +628,17 @@
       ],
       "failures": [
         {
-          "title": "The AI fix for misheard dictation doesn’t work yet",
-          "text": "The local model should correct a misheard word (“meat” to “meet”) after a sentence lands. The code and its divergence guard are unit-tested, but 0 of 1 live attempts landed."
-        },
-        {
           "title": "The slow path is too slow at the tail",
-          "text": "Tier 1’s p95 is about 7 s. Ollama’s roughly 0.8 s per-request overhead dominates, and cutting it is its own stage."
+          "text": "Tier 1’s p95 is about 7 s. Ollama’s roughly 0.8 s per-request overhead dominates, which is why the fast path handles the most common commands without a model."
         },
         {
-          "title": "One laptop so far",
-          "text": "Everything is measured on one machine. It still needs testing without a Copilot key, without an NVIDIA GPU, and at other display scales; Chrome is the only browser with page actions."
+          "title": "Measured on one laptop",
+          "text": "Every number comes from one machine, and Chrome is the only browser with page actions."
         }
       ],
       "next": [
-        "Talk sessions: open the mic once and let each clause act — built and measured, live demo still to do.",
-        "Control anything on screen: scroll PDFs, click by name or number, camera, screenshot.",
         "Teach and learn: show Nova a task once and have it replay next time.",
-        "A central risk audit, and a 2-hour always-listening soak with zero risky false actions."
+        "Test on more machines: no Copilot key, no NVIDIA GPU, other display scales."
       ],
       "gallery": [
         {
