@@ -1,6 +1,6 @@
 # Bhavya Dosi — portfolio
 
-Personal robotics portfolio: a warm dark React site that leads with real project footage. The home page opens with a decorative 3D robot arm, then a slim "In motion" filmstrip of five small project tiles, then seven project cards; each project opens as a case study (problem, how it works, design decisions, sourced results, what didn't work, what's next, gallery). One project also links to a frame-material trade study. Built with Vite for GitHub Pages; no backend or API keys.
+Personal robotics portfolio: a warm dark React site that leads with real project footage. The home page opens with a decorative 3D robot arm, then a slim "In motion" filmstrip of five small project tiles, then eight project cards; each project opens as a case study (problem, how it works, design decisions, sourced results, what didn't work, what's next, gallery). One project also links to a frame-material trade study. Built with Vite for GitHub Pages; no backend or API keys.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ All text lives in data files; the components only render it.
 
 - `src/data/projects.json` has two parts.
   - `profile`: name, headline, availability, summary, links, education, experience, `skills` (groups of `{name, projects: [project ids]}`; each skill links to the first project listed) and `reel` (exactly 5 tiles `{project, type, src, poster?, caption}` for the home filmstrip; `type` is `video` or `image`, and videos need a `poster`).
-  - `projects`: seven case studies, in this order: `hive`, `robotic-arm`, `amphibious-robot`, `ros2-micromouse-sync`, `act-training`, `autonomous-drone`, `jarvis-agentic-orchestrator`. Each has `id, name, status, role, team, timeline, domains[], summary, chips[]` (2–3 result chips for the card), `card` and `hero` media, `facts[]` (key numbers), `tldr[3]` (What / How / Result), `problem`, `steps[]` (title, text, optional media), `decisions[]`, `results[]` (`value, label, source`: every number names its source), `failures[]` (title, text, optional media), `next[]`, `gallery[]`, `links[]` (`label, url, kind`) and optional `documents[]` (`label`, `href` such as `#/study/amphibious-frame`). `failures`, `gallery` and `links` may be empty; a project needs at least one link or document.
+  - `projects`: eight case studies, in this order: `hive`, `project-nova`, `robotic-arm`, `amphibious-robot`, `ros2-micromouse-sync`, `act-training`, `autonomous-drone`, `jarvis-agentic-orchestrator`. Each has `id, name, status, role, team, timeline, domains[], summary, chips[]` (2–3 result chips for the card), `card` and `hero` media, `facts[]` (key numbers), `tldr[3]` (What / How / Result), `problem`, `steps[]` (title, text, optional media), `decisions[]`, `results[]` (`value, label, source`: every number names its source), `failures[]` (title, text, optional media), `next[]`, `gallery[]`, `links[]` (`label, url, kind`) and optional `documents[]` (`label`, `href` such as `#/study/amphibious-frame`). `failures`, `gallery` and `links` may be empty; a project needs at least one link or document.
   - A media object is `{type: "video" | "image", src, poster?, alt, caption?, captions?}`. Videos need a `poster`; every media object needs `alt` text. A video may carry `captions`, the path of a `.vtt` file (for example `./media/hive/concept.vtt`, the narration of the HIVE concept film); it is rendered as a captions track that is off by default, so viewers turn it on with the player's CC control and it never doubles with on-screen text. Paths look like `./media/<project-id>/<file>`.
 - `src/data/tradeStudies.json`: trade-study data; totals are computed on the page from scores × weights.
 - `public/media/<project-id>/`: one folder per project holding its footage and stills. Every `.mp4` has a same-name `.jpg` poster. Budgets: loop clips (`loop*.mp4`, 960×540, a few seconds, no audio, H.264 with `+faststart`) ≤ 1.5 MB; other videos ≤ 12 MB; JPG/WebP ≤ 400 KB; PNG ≤ 600 KB (screenshots with fine text only); all of `public/media` ≤ 90 MB.
@@ -36,7 +36,7 @@ All text lives in data files; the components only render it.
 
 Project IDs appear in links such as `#/project/hive`; keep them stable. `#/project/p1` still resolves to `act-training`. Trade studies live at `#/study/<id>`.
 
-Captions and labels must say what the footage is: simulation is called simulation, CAD is called design, the amphibious clip is a bench test of the ring-duct prototype, and ACT dataset clips are scripted-expert demonstrations, not a trained policy.
+Captions and labels must say what the footage is: simulation is called simulation, CAD is called design, the amphibious clip is a bench test of the ring-duct prototype, and ACT dataset clips are scripted-expert demonstrations, not a trained policy; Nova’s island footage is its demo scene with scripted data; HIVE fleet screenshots are simulated or emulated cars.
 
 ## Components
 

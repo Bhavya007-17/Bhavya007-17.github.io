@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.env.VERIFY_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..'));
 const dist = resolve(process.env.VERIFY_DIST || join(root, 'dist'));
 const skipDist = process.env.VERIFY_SKIP_DIST === '1';
-const expectedOrder = ['hive', 'robotic-arm', 'amphibious-robot', 'ros2-micromouse-sync', 'act-training', 'autonomous-drone', 'jarvis-agentic-orchestrator'];
+const expectedOrder = ['hive', 'project-nova', 'robotic-arm', 'amphibious-robot', 'ros2-micromouse-sync', 'act-training', 'autonomous-drone', 'jarvis-agentic-orchestrator'];
 const allowedDomains = ['Mechanical', 'Software', 'Learning'];
 const allowedMediaTypes = ['image', 'video'];
 const requiredText = ['name', 'status', 'role', 'team', 'timeline', 'summary', 'problem'];
